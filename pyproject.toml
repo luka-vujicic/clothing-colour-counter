@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clothing-colour-counter"
+version = "1.0.0"
+description = "Count people by the colour of their shirt or jacket with YOLOv8-pose, ByteTrack and HSV colour voting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Luka Vujičić" }]
+dependencies = [
+    "ultralytics>=8.1",
+    "lap>=0.5.12",
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+colour-counter = "colour_counter.app:main"
+colour-report = "colour_counter.report:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
